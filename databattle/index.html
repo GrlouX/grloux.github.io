@@ -1,21 +1,173 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-    
-    <head>
-      <meta charset="UTF-8">
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Batalha de Dados — Graciliano Louredo</title>
+  <meta name="description" content="Visualização comparada construída para explorar e contrastar o interesse de busca entre dois tópicos no Google Trends. Projeto de Graciliano Louredo." />
+  <meta name="author" content="Graciliano Márcio Santos Louredo" />
+  <meta property="og:title" content="Batalha de Dados — Visualização Comparada no Google Trends" />
+  <meta property="og:description" content="Compare a evolução de interesse de busca entre dois tópicos ao longo do tempo no Google Trends." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://grloux.github.io/databattle/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B192C'/%3E%3Cpath d='M6 22l6-7 5 4 9-11' fill='none' stroke='%2338BDF8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-      <title>Batalha de Dados</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#071120',
+              900: '#0B192C',
+              800: '#112240',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    }
+    .app-shell {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    .report-iframe {
+      border: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 540px;
+      display: block;
+    }
+  </style>
+</head>
+<body class="bg-navy-950 text-slate-100 antialiased">
+  <div class="app-shell">
 
-      <link type="image/png" sizes="32x32" rel="icon" href="img/icons8-database-32.png">
-        
-    </head>
+    <!-- Cabeçalho principal -->
+    <header id="topHeader" class="bg-navy-900/95 border-b border-slate-800 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-teal-400 text-navy-950 flex items-center justify-center shrink-0 shadow-sm">
+            <i data-lucide="trending-up" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">Batalha de Dados</h1>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/25">Google Trends · Looker Studio</span>
+            </div>
+            <p id="projectSubtitle" class="text-xs sm:text-sm text-slate-400 mt-0.5 leading-snug">
+              Visualização comparada construída para contrastar o interesse de busca entre dois tópicos ao longo do tempo.
+            </p>
+          </div>
+        </div>
 
-    <body>
-      
-      <iframe src="https://datastudio.google.com/embed/reporting/947bc31b-2023-4992-b88c-2eff8c055635/page/F1e4C" frameborder="0" style="overflow:hidden;width:100%" height=600 width="100%" allowfullscreen></iframe>
-      
-    </body>
-  
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a href="https://lookerstudio.google.com/reporting/947bc31b-2023-4992-b88c-2eff8c055635/page/F1e4C" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-navy-950 font-bold text-xs sm:text-sm transition-colors shadow-sm">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            <span>Abrir no Looker Studio</span>
+          </a>
+          <a href="https://grloux.github.io/portfolio/" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-navy-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-xs sm:text-sm transition-colors">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Portfólio</span>
+          </a>
+          <a href="https://github.com/GrlouX/grloux.github.io/tree/main/databattle" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-navy-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-xs sm:text-sm transition-colors" aria-label="Código no GitHub">
+            <i data-lucide="github" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">GitHub</span>
+          </a>
+          <button id="toggleFocusBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-navy-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-semibold text-xs transition-colors" title="Expandir área do relatório">
+            <i id="focusIcon" data-lucide="maximize-2" class="w-4 h-4"></i>
+            <span id="focusLabel" class="hidden lg:inline">Expandir</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Aviso útil sobre cookies de terceiros -->
+    <div id="cookieBanner" class="bg-amber-500/10 border-b border-amber-400/20 px-4 sm:px-6 py-2">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 text-xs text-amber-200">
+        <div class="flex items-center gap-2">
+          <i data-lucide="info" class="w-4 h-4 text-amber-300 shrink-0"></i>
+          <span>
+            Se o painel abaixo exibir aviso de cookies de terceiros no seu navegador, clique em
+            <a href="https://lookerstudio.google.com/reporting/947bc31b-2023-4992-b88c-2eff8c055635/page/F1e4C" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-amber-100 hover:text-white">Abrir no Looker Studio</a>
+            para visualizar diretamente.
+          </span>
+        </div>
+        <button id="dismissBannerBtn" type="button" class="p-1 rounded-lg hover:bg-amber-400/15 text-amber-300 shrink-0" aria-label="Fechar aviso">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Área do relatório responsivo -->
+    <main class="flex-1 flex flex-col relative bg-slate-900">
+      <div id="loadingOverlay" class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-navy-950/90 text-slate-300 pointer-events-none transition-opacity duration-300">
+        <i data-lucide="loader-2" class="w-7 h-7 animate-spin text-sky-400"></i>
+        <p class="text-xs sm:text-sm font-medium">Carregando relatório do Looker Studio...</p>
+      </div>
+
+      <iframe
+        id="reportFrame"
+        class="report-iframe flex-1"
+        src="https://lookerstudio.google.com/embed/reporting/947bc31b-2023-4992-b88c-2eff8c055635/page/F1e4C"
+        title="Batalha de Dados — Relatório interativo no Looker Studio"
+        loading="lazy"
+        allowfullscreen
+        sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+      ></iframe>
+    </main>
+
+    <!-- Rodapé discreto -->
+    <footer id="bottomFooter" class="bg-navy-950 border-t border-slate-800 px-4 sm:px-6 py-2.5 text-[11px] text-slate-400">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <span>Desenvolvido por <strong class="text-slate-200">Graciliano Louredo</strong> · Fonte: Google Trends</span>
+        <a href="https://grloux.github.io/portfolio/" class="text-sky-400 hover:underline">grloux.github.io/portfolio</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    if (window.lucide) window.lucide.createIcons();
+
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const reportFrame = document.getElementById('reportFrame');
+
+    function hideLoader() {
+      loadingOverlay.classList.add('opacity-0');
+      setTimeout(() => loadingOverlay.classList.add('hidden'), 320);
+    }
+
+    reportFrame.addEventListener('load', hideLoader);
+    setTimeout(hideLoader, 4000);
+
+    document.getElementById('dismissBannerBtn').addEventListener('click', () => {
+      document.getElementById('cookieBanner').classList.add('hidden');
+    });
+
+    let expanded = false;
+    document.getElementById('toggleFocusBtn').addEventListener('click', () => {
+      expanded = !expanded;
+      document.getElementById('projectSubtitle').classList.toggle('hidden', expanded);
+      document.getElementById('cookieBanner').classList.toggle('hidden', expanded);
+      document.getElementById('bottomFooter').classList.toggle('hidden', expanded);
+      document.getElementById('focusIcon').setAttribute('data-lucide', expanded ? 'minimize-2' : 'maximize-2');
+      document.getElementById('focusLabel').textContent = expanded ? 'Restaurar' : 'Expandir';
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
 </html>
